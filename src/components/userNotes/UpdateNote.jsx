@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import PropTypes from 'prop-types';
 import api from '../../api'
@@ -13,15 +12,6 @@ const UpdateNote = ({ note, onUpdate, onCancel }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            // await axios.put(`http://localhost:8080/user/notes`, {
-            //     id: note.id || note._id,
-            //     title,
-            //     content
-            // }, {
-            //     headers: {
-            //         Authorization: `Bearer ${token}`
-            //     }
-            // });
             await api.put("/user/notes",{
                 id: note.id || note._id,
                 title,
@@ -34,7 +24,6 @@ const UpdateNote = ({ note, onUpdate, onCancel }) => {
             })
             onUpdate();
         } catch (err) {
-            console.error("Error updating note:", err);
             setError("Failed to update note.");
         }
     };

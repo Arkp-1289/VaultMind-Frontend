@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import axios from 'axios'
 import api from '../../api'
 
 const SetMasterKey = () => {
@@ -16,16 +15,6 @@ const SetMasterKey = () => {
         e.preventDefault();
         if(masterKey==confirmMasterKey){
             setError(null)
-        //     const res= await axios.post("http://localhost:8080/user/vault/reset/key",{
-        //         masterKey: masterKey
-        //     },
-        //     {
-        //         headers:
-        //         {
-        //             Authorization: `Bearer ${token}`
-        //         }            
-        //     }
-        // )
         const res= await api.post("/user/vault/reset/key",{
             masterKey: masterKey
         },
@@ -37,7 +26,6 @@ const SetMasterKey = () => {
         })
         const updatedUser = { ...user, hash: res.data };
         updateUser(updatedUser);
-            console.log(res.data);
             navigate("/user-vault");
             setError("Login successful"); 
         } else{

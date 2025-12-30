@@ -5,20 +5,6 @@ const api = axios.create({
    
 });
 
-api.interceptors.request.use(
-    (config) => {
-          const publicRoutes = ["/user/login", "/user/register"];
-          if (!publicRoutes.includes(config.url)) {
-        const token = localStorage.getItem("token");
-        if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
-        }
-    }
-        return config;
-    },
-    (error) => {
-        return Promise.reject(error);
-    }
-);
+
 
 export default api;

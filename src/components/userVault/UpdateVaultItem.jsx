@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import PropTypes from 'prop-types';
 import api from '../../api';
@@ -19,17 +18,6 @@ const UpdateVaultItem = ({ item, onUpdate, onCancel }) => {
         }
 
         try {
-            // await axios.put(`http://localhost:8080/user/vault/data`, {
-            //     id: item.id || item._id,
-            //     name: name,
-            //     password: password,
-            //     masterKey: masterKey
-            // }, {
-            //     headers: {
-            //         Authorization: `Bearer ${token}`
-            //     }
-            // });
-
             await api.put("/user/vault/data",{
                 id: item.id || item._id,
                 name: name,
@@ -43,7 +31,6 @@ const UpdateVaultItem = ({ item, onUpdate, onCancel }) => {
 
             if (onUpdate) onUpdate();
         } catch (err) {
-            console.error("Error updating vault item:", err);
             setError("Failed to update vault item.");
         }
     };
@@ -56,6 +43,7 @@ const UpdateVaultItem = ({ item, onUpdate, onCancel }) => {
                 <input 
                     type="text" 
                     value={name} 
+                    onChange={(e) => setName(e.target.value)}
                     placeholder="name" 
                 />
                 <input 

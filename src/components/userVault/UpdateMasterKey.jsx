@@ -1,6 +1,4 @@
-import React from 'react'
 import { useAuth } from '../../context/AuthContext';
-import axios from 'axios';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../api';
@@ -15,22 +13,8 @@ const UpdateMasterKey = () => {
 
     const handleUpdateKey=async(e)=>{
         e.preventDefault();
-        console.log("oldKey: ",oldKey,newKey);
        try{
-        // const res=await axios.post("http://localhost:8080/user/vault/update/key",
-
-        //     {
-        //             oldKey:oldKey,
-        //             newKey:newKey
-        //     },
-        //        {
-        //         headers: {
-        //             Authorization: `Bearer ${token}`
-        //         }
-        //     }
-        // );
-
-        const res=await api.post("/user/vault/update/key",{
+        await api.post("/user/vault/update/key",{
             oldKey:oldKey,
             newKey:newKey
         },{
@@ -39,18 +23,13 @@ const UpdateMasterKey = () => {
             }
         });
 
-        console.log("updated");
         setError("");
-        console.log("update master key: res: "+res.data);
         navigate('/home')
     
     } catch (error) {
-        console.log("Failed to update key : "+error);
         setError("Failed to update key: ");
-        console.log("update master key: error: "+error);
   
      }
-     console.log("error")
     }
     
   return (

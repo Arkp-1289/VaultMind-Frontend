@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import axios from "axios";
 import api from '../../api'
 
 const Register = () => {
@@ -14,23 +13,16 @@ const navigate = useNavigate();
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
-        console.log(username, password)
         if (password !== confirmPassword) {
             setError("Passwords do not match");
             return;
         } else{
         try{
-            // const res = await axios.post("http://localhost:8080/user/register", {
-            //    userId: username,
-            //   password: password,
-            //   confirmPassword: confirmPassword
-            // })
             const res = await api.post("/user/register",{
               userId: username,
               password: password,
               confirmPassword: confirmPassword
             })
-            console.log(res.data);
             alert(res.data);
             navigate("/home");
             setError("Login successful"); // Optional, as we redirect immediately

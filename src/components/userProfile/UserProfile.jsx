@@ -1,6 +1,5 @@
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import axios from 'axios';
 import { useState ,useEffect} from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../api'
@@ -15,24 +14,15 @@ const UserProfile = () => {
 
   const handleGetProfile=useCallback(async()=>{
     try{
-    //   const res=await axios.get("http://localhost:8080/user/profile",
-    //   {
-    //     headers: {
-    //       Authorization: `Bearer ${token}`
-    //     }
-    //   }
-    // );
     const res=await api.get("/user/profile",{
       headers:{
         Authorization: `Bearer ${token}`
       }
     })
-    console.log("get profile: ", res.data);
     setError("");
     setProfile(res.data);
     } catch (error) {
        setProfile(null);
-      console.log("Failed to get profile: "+error);
       setError("Failed to get profile");
       }
   },[token])

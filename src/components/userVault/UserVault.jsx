@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useAuth } from '../../context/AuthContext'
-import axios from 'axios'
 import AddVaultItem from './AddVaultItem'
 import UpdateVaultItem from './UpdateVaultItem'
 import DeleteVaultItem from './DeleteVaultItem'
@@ -21,11 +20,6 @@ const UserVault = () => {
   const fetchVaultItems = useCallback(async () => {
     setLoading(true);
     try {
-      // const response = await axios.get("http://localhost:8080/user/vault/data", {
-      //   headers: {
-      //     Authorization: `Bearer ${token}`
-      //   }
-      // });
       const response = await api.get("/user/vault/data",{
         headers: {
           Authorization: `Bearer ${token}`
@@ -33,24 +27,15 @@ const UserVault = () => {
       });
       setVaultItems(response.data);
     } catch (err) {
-      console.error("Error fetching vault items:", err);
       setError("Failed to fetch vault items.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [token]);
 
   const handleGetPassword = async (e, id) => {
     e.preventDefault();
-    console.log("id: ",id);
     try {
-      // const response = await axios.post(`http://localhost:8080/user/vault/data/${id}`, {
-      //     masterKey: masterKey
-      // }, {
-      //   headers: {
-      //     Authorization: `Bearer ${token}`
-      //   }
-      // });
       const response = await api.post(`/user/vault/data/${id}`,{
         masterKey: masterKey
       },{
@@ -58,12 +43,10 @@ const UserVault = () => {
           Authorization: `Bearer ${token}`
         }
       })
-      console.log(response.data);
       setRevealedPasswords(prev => ({...prev, [id]: response.data}));
       setActiveVaultItemId(null);
       setMasterKey("");
     } catch (err) {
-      console.error("Error fetching password:", err);
       setError("Failed to fetch password.");
     }
   };

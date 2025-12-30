@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
+import PropTypes from "prop-types";
 
 const AuthContext = createContext();
 
@@ -11,8 +12,6 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const storedUser = sessionStorage.getItem("user");
     const storedToken = sessionStorage.getItem("token");
-    console.log("user: ",storedUser);
-    console.log("token: ",storedToken);
     if (storedUser && storedToken) {
         try {
             // Check if storedUser is a JSON string or just a plain string
@@ -22,7 +21,6 @@ export const AuthProvider = ({ children }) => {
             setToken(storedToken);
             setIsAuthenticated(true);
         } catch (e) {
-            console.error("Failed to parse user from storage", e);
             sessionStorage.removeItem("user");
             sessionStorage.removeItem("token");
         }
@@ -32,10 +30,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = (data) => {
     setIsAuthenticated(true);
-    console.log("hello");
     if (data.user && data.token) {
-      console.log("user: ",data.user);  
-      console.log("token: ",data.token);
         setUser(data.user);
         setToken(data.token);
         sessionStorage.setItem("user", JSON.stringify(data.user));
@@ -61,6 +56,10 @@ export const AuthProvider = ({ children }) => {
       {children}
     </AuthContext.Provider>
   );
+};
+
+AuthProvider.propTypes = {
+  children: PropTypes.node.isRequired,
 };
 
 export const useAuth = () => useContext(AuthContext);

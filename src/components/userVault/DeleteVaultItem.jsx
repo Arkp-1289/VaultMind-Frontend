@@ -1,4 +1,3 @@
-import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import PropTypes from 'prop-types';
 import api from '../../api'
@@ -13,12 +12,6 @@ const DeleteVaultItem = ({ itemId, onDelete }) => {
         }
         
         try {
-            // await axios.delete(`http://localhost:8080/user/vault/delete`, {
-            //     data: { id: itemId },
-            //     headers: {
-            //         Authorization: `Bearer ${token}`
-            //     }
-            // });
             await api.delete("/user/vault/delete/",{
                 data: { id: itemId },
                 headers: {
@@ -29,7 +22,6 @@ const DeleteVaultItem = ({ itemId, onDelete }) => {
                 onDelete();
             }
         } catch (err) {
-            console.error("Error deleting vault item:", err);
             alert(`Failed to delete item: ${err.response?.data || err.message}`);
         }
     };

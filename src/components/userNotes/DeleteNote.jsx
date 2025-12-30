@@ -1,4 +1,3 @@
-import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import PropTypes from 'prop-types';
 import api from '../../api'
@@ -8,11 +7,6 @@ const DeleteNote = ({ noteId, onDelete }) => {
 
     const handleDelete = async () => {
         try {
-            // await axios.delete(`http://localhost:8080/user/notes/${noteId}`, {
-            //     headers: {
-            //         Authorization: `Bearer ${token}`
-            //     }
-            // });
          await api.delete(`/user/notes/${noteId}`,{
           headers:{
             Authorization: `Bearer ${token}`
@@ -20,7 +14,6 @@ const DeleteNote = ({ noteId, onDelete }) => {
         })
             onDelete();
         } catch (err) {
-            console.error("Error deleting note:", err);
             alert("Failed to delete note.");
         }
     };

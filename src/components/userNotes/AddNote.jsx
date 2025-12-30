@@ -1,5 +1,4 @@
 import { useState } from "react";
-import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
 import PropTypes from "prop-types";
 import api from '../../api'
@@ -16,14 +15,6 @@ const AddNote = ({ onNoteAdded }) => {
       setError("Please fill all the fields")
     } else {
       try {
-        // await axios.post("http://localhost:8080/user/notes", {
-        //   title: title,
-        //   content: content
-        // }, {
-        //   headers: {
-        //     Authorization: `Bearer ${token}`
-        //   }
-        // })
         await api.post("/user/notes",{
             title:title,
             content:content
@@ -37,7 +28,6 @@ const AddNote = ({ onNoteAdded }) => {
         setContent("")
         setTitle("")
       } catch (err) {
-        console.error("Error adding note:", err);
         setError("Failed to add note.");
       }
     }

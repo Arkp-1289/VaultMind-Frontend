@@ -19,11 +19,6 @@ const UserNotes = () => {
   const fetchNotes = useCallback(async () => {
     setLoading(true);
     try {
-      // const response = await axios.get("http://localhost:8080/user/notes", {
-      //   headers: {
-      //     Authorization: `Bearer ${token}`
-      //   }
-      // });
       const response = await api.get("/user/notes",{
           headers:{
             Authorization: `Bearer ${token}`
@@ -31,7 +26,6 @@ const UserNotes = () => {
         })
       setNotes(response.data);
     } catch (err) {
-      console.error("Error fetching notes:", err);
       setError("Failed to fetch notes.");
     } finally {
       setLoading(false);

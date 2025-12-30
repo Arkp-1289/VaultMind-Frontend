@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import axios from 'axios';
  import api from '../../api'
 
 const UpdateProfile = () => {
@@ -16,9 +15,6 @@ const UpdateProfile = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        // const res = await axios.get("http://localhost:8080/user/profile", {
-        //   headers: { Authorization: `Bearer ${token}` }
-        // });
         const res = await api.get("/user/profile",{
           headers:{
             Authorization: `Bearer ${token}`
@@ -26,7 +22,7 @@ const UpdateProfile = () => {
         })
         setProfile(res.data);
       } catch (err) {
-        console.error("Failed to fetch profile", err);
+        // Error handled silently or could set an error state
       }
     };
     fetchProfile();
